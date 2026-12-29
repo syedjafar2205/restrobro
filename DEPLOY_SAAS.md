@@ -48,7 +48,7 @@ Stack: **GitHub** + **Neon** (free PostgreSQL) + **Render** (free NestJS backend
    - **Branch:** `restrobro`
    - **Root Directory:** `apps/web`
    - **Framework Preset:** Next.js
-   - **Build Command:** `cd ../.. && corepack enable && pnpm --filter @restrobro/types build && pnpm --filter web build`
+   - **Build Command:** `cd ../.. && pnpm --filter @restrobro/types build && pnpm --filter web build`
    - **Environment Variables:** add `BACKEND_URL` = `https://restrobro-backend.onrender.com` *(your exact Render URL from Step 3, no trailing slash)*
 4. Click **Deploy**.
 5. Once live, copy your Vercel URL (for example: `https://restrobro-xyz.vercel.app`).

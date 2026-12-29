@@ -6,8 +6,7 @@ services:
     region: singapore
     branch: restrobro
     buildCommand: >-
-      corepack enable &&
-      pnpm install --frozen-lockfile &&
+      pnpm install --no-frozen-lockfile &&
       pnpm --filter @restrobro/types build &&
       pnpm --filter @restrobro/backend prisma:generate &&
       pnpm --filter @restrobro/backend build
