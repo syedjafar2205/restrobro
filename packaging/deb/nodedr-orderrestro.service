@@ -1,0 +1,16 @@
+[Unit]
+Description=RestroBro (Docker Compose)
+Documentation=https://restrobro.nodedr.com/docs
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+TimeoutStartSec=900
+ExecStart=/usr/bin/docker compose --project-name restrobro --env-file /etc/restrobro/restrobro.env -f /usr/lib/restrobro/docker-compose.yml up -d --remove-orphans
+ExecStop=/usr/bin/docker compose --project-name restrobro --env-file /etc/restrobro/restrobro.env -f /usr/lib/restrobro/docker-compose.yml down
+
+[Install]
+WantedBy=multi-user.target

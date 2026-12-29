@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: restrobro-backend
+    runtime: node
+    plan: free
+    region: singapore
+    branch: restrobro
+    buildCommand: >-
+      corepack enable &&
+      pnpm install --frozen-lockfile &&
+      pnpm --filter @restrobro/types build &&
+      pnpm --filter @restrobro/backend prisma:generate &&
+      pnpm --filter @restrobro/backend build
+    startCommand: >-
+      pnpm --filter @restrobro/backend prisma:deploy &&
+      pnpm --filter @restrobro/backend start:prod
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SETUP_TOKEN
+        generateValue: true
+      - key: ALLOW_PUBLIC_SIGNUP
+        value: "true"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false

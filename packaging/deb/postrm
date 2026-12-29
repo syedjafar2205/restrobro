@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+systemctl daemon-reload >/dev/null 2>&1 || true
+if [ "$1" = purge ]; then
+  echo "restrobro: your data stays in Docker volumes (restrobro_pg_data, restrobro_uploads_data, restrobro_state) and your settings and generated passwords in /etc/restrobro/restrobro.env, so a later reinstall picks up where you left off. To delete everything for good: sudo docker compose --project-name restrobro down -v ; sudo rm -rf /etc/restrobro" >&2
+fi
+exit 0
