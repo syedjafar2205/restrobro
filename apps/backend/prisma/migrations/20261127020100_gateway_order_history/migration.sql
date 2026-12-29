@@ -1,9 +1,7 @@
-BEGIN;
-
 -- Only live or financially significant attempts need their order. Terminal
 -- attempts may already outlive it, including rows restored from older backups.
 CREATE OR REPLACE FUNCTION require_gateway_order() RETURNS trigger
-LANGUAGE plpgsql SET app.sync_origin = '__skip' AS $$
+LANGUAGE plpgsql AS $$
 BEGIN
   IF NOT (NEW.status::text = ANY(TG_ARGV)) THEN RETURN NULL; END IF;
   IF TG_OP = 'UPDATE' AND OLD."orderId" = NEW."orderId"
@@ -11,8 +9,9 @@ BEGIN
 
   -- Take a parent row lock and create an MVCC version. A DELETE with an
   -- older REPEATABLE READ snapshot must retry, even if the child committed
-  -- before the DELETE began. No business field changes. The function-local
+  -- before the DELETE began. No business field changes. The transaction-local
   -- sync setting suppresses only this synthetic update, not the gateway row.
+  PERFORM set_config('app.sync_origin', '__skip', true);
   UPDATE orders SET "updatedAt" = "updatedAt" WHERE id = NEW."orderId";
   IF NOT FOUND THEN
     RAISE foreign_key_violation USING CONSTRAINT = 'gateway_order_history',
@@ -48,5 +47,3 @@ END $$;
 CREATE OR REPLACE TRIGGER retain_gateway_order
 AFTER DELETE OR UPDATE OF id ON orders
 FOR EACH ROW EXECUTE FUNCTION retain_gateway_order();
-
-COMMIT;
