@@ -1,66 +1,66 @@
 const features = [
   {
-    title: "Dine-in POS and billing",
+    title: "Dine-in POS & GST billing",
     description:
-      "Modifiers, combos, split and merge bills, tips, gift cards, multi-payment checkout, and GST pricing.",
+      "Modifiers, combos, split & merge bills, tips, gift cards, and exact-amount dynamic UPI QR checkout.",
   },
   {
     title: "Live kitchen display",
     description:
-      "Orders route to the right station with priority controls, reprints, and prep-time tracking.",
+      "Station routing for kitchen and bar, elapsed timers, priority tags, reprints, and prep tracking.",
   },
   {
-    title: "Tables and reservations",
+    title: "QR menus & table codes",
     description:
-      "Visual floor plan, waitlist bookings, table transfers, and per-table QR menus.",
+      "21 guest languages including Hindi, rotating table session codes, and optional staff approval.",
   },
   {
-    title: "Inventory and procurement",
+    title: "WhatsApp day summary",
     description:
-      "Stock journal, daily production, purchase orders, batch tracking, and waste logging.",
+      "Send closing orders, ₹ sales, and top dish directly to the owner via Meta WhatsApp Cloud API.",
   },
   {
-    title: "CRM and loyalty",
+    title: "Inventory & procurement",
     description:
-      "Customer profiles, earn-and-redeem points, gift cards, and full visit history.",
+      "Recipes, daily production, stock journal, purchase orders, batch tracking, and waste logging.",
   },
   {
-    title: "Offline-first operation",
+    title: "CRM, loyalty & gift cards",
     description:
-      "Runs on one local server so billing, KDS, and printing continue without internet.",
+      "Guest profiles, points earn-and-redeem, digital gift cards, and full visit history.",
   },
   {
-    title: "Granular permissions",
+    title: "Staff & multi-branch SaaS",
     description:
-      "Role-based access controls on every action with strict multi-tenant isolation.",
+      "Isolated restaurant tenants, attendance, payroll, granular RBAC permissions, and audit logs.",
   },
   {
-    title: "API and MCP support",
+    title: "Pitch console & playbook",
     description:
-      "Scoped API keys and MCP server access for website ordering and AI assistant tools.",
+      "Built-in 4-screen live demo view and ROI calculator to onboard new restaurants in one afternoon.",
   },
 ];
 
 export function Features() {
   return (
-    <section id="features" className="border-t border-border px-6 py-24 sm:px-10 lg:px-16 lg:py-32">
+    <section id="features" className="border-t-2 border-[var(--color-ink)] px-6 py-24 sm:px-10 lg:px-16 lg:py-28">
       <div className="mx-auto max-w-[1440px]">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <h2 className="font-display text-[clamp(2rem,2.5vw+1rem,3.25rem)] font-semibold leading-[1.06] text-foreground lg:col-span-6">
-            Built for real floor and kitchen work.
+          <h2 className="font-display text-[clamp(2.25rem,3vw+0.75rem,3.5rem)] font-normal leading-[1.02] text-foreground lg:col-span-6">
+            Built for real dinner service.
           </h2>
-          <p className="max-w-[52ch] text-lg text-muted-foreground lg:col-span-5 lg:col-start-8">
-            Purpose-built for dine-in, takeaway, and kitchen teams rather than a retail register adapted later.
+          <p className="max-w-[50ch] text-lg leading-relaxed text-[var(--color-ink-2)] lg:col-span-5 lg:col-start-8">
+            Every screen is designed for the counter, the kitchen pass, and the dining room table.
           </p>
         </div>
 
-        <dl className="mt-16 grid gap-x-12 border-t border-[var(--color-rule-2)] sm:grid-cols-2">
+        <dl className="mt-16 grid gap-x-12 border-t border-[var(--color-gold)] sm:grid-cols-2">
           {features.map((f) => (
             <div
               key={f.title}
               className="grid gap-2 border-b border-border py-7 sm:grid-cols-12 sm:items-baseline sm:gap-6"
             >
-              <dt className="font-display text-xl font-semibold text-foreground sm:col-span-5">
+              <dt className="font-display text-xl font-normal text-foreground sm:col-span-5">
                 {f.title}
               </dt>
               <dd className="text-base leading-relaxed text-[var(--color-ink-2)] sm:col-span-7">

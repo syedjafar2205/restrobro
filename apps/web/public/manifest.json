@@ -7,8 +7,8 @@
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone"],
   "orientation": "any",
-  "background_color": "#f6f2e8",
-  "theme_color": "#2f7d40",
+  "background_color": "#f5ecd8",
+  "theme_color": "#c8372d",
   "lang": "en",
   "categories": ["business", "food", "productivity"],
   "icons": [
