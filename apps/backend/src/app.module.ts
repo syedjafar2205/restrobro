@@ -58,6 +58,7 @@ import { VerifactuModule } from './modules/verifactu/verifactu.module';
 import { MydataModule } from './modules/mydata/mydata.module';
 import { AiModule } from './ai/ai.module';
 import { AllergensModule } from './modules/allergens/allergens.module';
+import { WhatsappModule } from './modules/whatsapp/whatsapp.module';
 
 @Module({
   imports: [
@@ -100,6 +101,7 @@ import { AllergensModule } from './modules/allergens/allergens.module';
     MydataModule,
     AiModule,
     AllergensModule,
+    WhatsappModule,
     UsersModule,
     PermissionsModule,
     AuditModule,

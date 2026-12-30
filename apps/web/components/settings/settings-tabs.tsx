@@ -13,6 +13,7 @@ import { NavDot } from "@/components/layout/nav-dot";
 
 interface SettingsTab {
   labelKey: string;
+  label?: string;
   href: string;
   /** Omit to show the tab to anyone who can reach /settings at all. */
   permission?: string;
@@ -34,6 +35,7 @@ const TABS: SettingsTab[] = [
   { labelKey: "settings.tab.stations", href: "/settings/stations", permission: "menu.manage" },
   { labelKey: "settings.tab.simulator", href: "/simulator", permission: "settings.manage" },
   { labelKey: "settings.tab.integrations", href: "/settings/integrations", permission: "settings.manage" },
+  { labelKey: "settings.tab.whatsapp", label: "WhatsApp", href: "/settings/whatsapp", permission: "settings.manage" },
   { labelKey: "settings.tab.payments", href: "/settings/payment-gateways", permission: "settings.manage" },
   { labelKey: "settings.tab.apiKeys", href: "/settings/api-keys" },
   { labelKey: "settings.tab.security", href: "/settings/security" },
@@ -85,7 +87,7 @@ export function SettingsTabs() {
                 : "border-transparent text-muted-foreground hover:text-foreground",
             )}
           >
-            {t(tab.labelKey)}
+            {tab.label ?? t(tab.labelKey)}
             {badges.settingsTabs[tab.href] ? <NavDot className="ml-0" /> : null}
           </Link>
         );

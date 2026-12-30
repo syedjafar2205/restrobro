@@ -11,6 +11,8 @@ const links = [
   { href: "#features", label: "Features" },
   { href: "#security", label: "Security" },
   { href: "#get-started", label: "Get started" },
+  { href: "/pitch", label: "Pitch" },
+  { href: "/playbook", label: "Playbook" },
 ];
 
 export function MarketingNav() {
